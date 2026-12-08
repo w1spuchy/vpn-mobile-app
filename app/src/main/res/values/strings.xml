@@ -1,3 +1,98 @@
 <resources>
-    <string name="app_name">Vpn Mobile Service</string>
+    <string name="app_name">PulseVPN</string>
+
+    <string name="register_title">Регистрация в PulseVPN</string>
+    <string name="register_subtitle">Создайте аккаунт для доступа к VPN-подключению</string>
+    <string name="btn_register">Зарегистрироваться</string>
+    <string name="btn_go_to_login">Уже есть аккаунт? Войти</string>
+    <string name="hint_confirm_password">Подтвердите пароль</string>
+
+    <string name="login_title">Вход в PulseVPN</string>
+    <string name="login_subtitle">Войдите в свой аккаунт для получения настроек</string>
+    <string name="hint_login">Логин или Email</string>
+    <string name="hint_password">Пароль</string>
+    <string name="btn_sign_in">Войти</string>
+    <string name="btn_go_to_register">Нет аккаунта? Зарегистрироваться</string>
+
+    <string name="err_auth_empty">Заполните все поля.</string>
+    <string name="err_auth_short_password">Пароль должен содержать не менее 4 символов.</string>
+    <string name="err_auth_password_mismatch">Пароли не совпадают.</string>
+    <string name="err_auth_user_exists">Пользователь с таким логином уже зарегистрирован.</string>
+    <string name="err_auth_invalid_credentials">Неверный логин или пароль.</string>
+
+    <string name="action_logout">Выйти</string>
+    <string name="logout_confirm_title">Выход из аккаунта</string>
+    <string name="logout_confirm_msg">Выйти из текущего аккаунта?</string>
+
+    <string name="nav_vpn">VPN</string>
+    <string name="nav_servers">Серверы</string>
+    <string name="nav_premium">Premium</string>
+
+    <string name="title_vpn">PulseVPN</string>
+    <string name="title_servers">Серверы</string>
+    <string name="title_premium">Premium</string>
+
+    <string name="status_disconnected">Отключено</string>
+    <string name="status_connecting">Подключение…</string>
+    <string name="status_connected">Защищено</string>
+    <string name="status_no_network">Нет сети</string>
+    <string name="status_error">Ошибка подключения</string>
+
+    <string name="hint_tap_to_connect">Нажмите для подключения</string>
+    <string name="hint_tap_to_disconnect">Нажмите для отключения</string>
+    <string name="protocol_chip">WireGuard • UDP</string>
+
+    <string name="label_current_location">Выбранная локация</string>
+    <string name="btn_change_server">Сменить</string>
+
+    <string name="badge_free">Бесплатно</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_custom">Мой сервер</string>
+
+    <string name="section_servers_subtitle">Выберите сервер для подключения или добавьте собственный WireGuard-конфиг</string>
+    <string name="btn_add_custom_server">Добавить свой сервер</string>
+    <string name="btn_delete">Удалить</string>
+
+    <string name="dialog_add_server_title">Добавить свой сервер</string>
+    <string name="hint_server_name">Название сервера (например, Мой VPS)</string>
+    <string name="hint_paste_conf">Вставьте текст .conf (необязательно)</string>
+    <string name="btn_parse_conf">Заполнить из .conf</string>
+    <string name="hint_endpoint">Адрес сервера (IP:порт)</string>
+    <string name="hint_client_address">Адрес клиента (например, 10.8.0.2/32)</string>
+    <string name="hint_server_public_key">Публичный ключ сервера</string>
+    <string name="hint_client_private_key">Приватный ключ клиента</string>
+    <string name="hint_dns">DNS-сервер (по умолчанию 1.1.1.1)</string>
+    <string name="btn_save">Добавить</string>
+    <string name="btn_cancel">Отмена</string>
+
+    <string name="msg_conf_parsed">Поля заполнены из .conf</string>
+    <string name="msg_conf_parse_empty">Вставьте текст .conf или заполните поля вручную</string>
+    <string name="msg_custom_server_added">Сервер добавлен и выбран</string>
+    <string name="msg_custom_server_deleted">Сервер удалён</string>
+    <string name="err_custom_server_fields">Укажите название, IP:порт, ключи и адрес клиента.</string>
+    <string name="err_default_config_missing">Параметры сервера не найдены в vpn-config.properties. Заполните локальный конфиг или добавьте свой сервер.</string>
+    <string name="err_subscription_required">Для подключения к серверу «%1$s» требуется подписка Premium.</string>
+    <string name="msg_vpn_ready_for_tunnel">Доступ проверен, параметры получены. Подключение туннеля добавляется на следующем шаге.</string>
+
+    <string name="pro_title">PulseVPN Premium</string>
+    <string name="pro_subtitle">Максимальная скорость и доступ ко всем локациям</string>
+    <string name="pro_benefit_1">Все мировые локации без ограничений</string>
+    <string name="pro_benefit_2">Современный протокол WireGuard</string>
+    <string name="pro_benefit_3">Непрерывная работа в фоновом режиме</string>
+
+    <string name="plan_monthly_title">1 месяц</string>
+    <string name="plan_monthly_price">299 ₽ / мес</string>
+    <string name="plan_monthly_desc">Ежемесячное продление с отменой в любой момент</string>
+
+    <string name="plan_yearly_title">1 год</string>
+    <string name="plan_yearly_price">1 990 ₽ / год</string>
+    <string name="plan_yearly_desc">166 ₽/мес • Выгода 45%</string>
+
+    <string name="btn_subscribe_now">Оформить подписку</string>
+    <string name="pay_sheet_title">Оформление подписки</string>
+    <string name="pay_sheet_app_name">PulseVPN Premium</string>
+    <string name="pay_sheet_confirm">Подписаться</string>
+    <string name="sub_error_title">Ошибка оформления подписки</string>
+    <string name="sub_error_msg">Не удалось оформить тариф «%1$s»: платёжный сервис сейчас недоступен. Попробуйте повторить попытку позже.</string>
+    <string name="ok">Понятно</string>
 </resources>
