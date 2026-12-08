@@ -1,0 +1,33 @@
+# Gradle и сборка Android
+.gradle/
+/build/
+app/build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+
+# Локальные пути, планы и кэши среды разработки
+local.properties
+PROJECT_PLAN.md
+AGENTS.md
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Ключи подписи, секреты и VPN-конфигурации (НИКОГДА не добавлять в Git)
+*.jks
+*.keystore
+*.key
+*.pem
+*.p12
+*.conf
+vpn-config.properties
+secrets.properties
+.env
+.env.*
