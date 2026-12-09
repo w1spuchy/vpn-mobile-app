@@ -49,6 +49,18 @@
     <string name="badge_pro">PRO</string>
     <string name="badge_custom">Мой сервер</string>
 
+    <string name="server_default_name">Нидерланды</string>
+    <string name="server_default_sub">Основной сервер • WireGuard</string>
+    <string name="server_de_name">Германия</string>
+    <string name="server_de_sub">Франкфурт • 24 мс</string>
+    <string name="server_ch_name">Швейцария</string>
+    <string name="server_ch_sub">Цюрих • 31 мс</string>
+    <string name="server_sg_name">Сингапур</string>
+    <string name="server_sg_sub">Сингапур • 95 мс</string>
+    <string name="server_us_name">США</string>
+    <string name="server_us_sub">Нью-Йорк • 88 мс</string>
+    <string name="server_custom_fallback">Мой сервер</string>
+
     <string name="section_servers_subtitle">Выберите сервер для подключения или добавьте собственный WireGuard-конфиг</string>
     <string name="btn_add_custom_server">Добавить свой сервер</string>
     <string name="btn_delete">Удалить</string>
@@ -72,7 +84,7 @@
     <string name="err_custom_server_fields">Укажите название, IP:порт, ключи и адрес клиента.</string>
     <string name="err_default_config_missing">Параметры сервера не найдены в vpn-config.properties. Заполните локальный конфиг или добавьте свой сервер.</string>
     <string name="err_subscription_required">Для подключения к серверу «%1$s» требуется подписка Premium.</string>
-    <string name="msg_vpn_ready_for_tunnel">Доступ проверен, параметры получены. Подключение туннеля добавляется на следующем шаге.</string>
+    <string name="msg_vpn_ready_for_tunnel">Доступ проверен, параметры получены (DNS: %1$s).</string>
 
     <string name="pro_title">PulseVPN Premium</string>
     <string name="pro_subtitle">Максимальная скорость и доступ ко всем локациям</string>
@@ -95,4 +107,66 @@
     <string name="sub_error_title">Ошибка оформления подписки</string>
     <string name="sub_error_msg">Не удалось оформить тариф «%1$s»: платёжный сервис сейчас недоступен. Попробуйте повторить попытку позже.</string>
     <string name="ok">Понятно</string>
+
+    <!-- Боковое меню (сайдбар) и настройки -->
+    <string name="drawer_open">Открыть меню</string>
+    <string name="drawer_close">Закрыть меню</string>
+    <string name="drawer_header_subtitle">Аккаунт: %1$s</string>
+
+    <string name="drawer_item_theme">Тема оформления</string>
+    <string name="drawer_item_language">Язык интерфейса</string>
+    <string name="drawer_item_dns">DNS-сервер</string>
+    <string name="drawer_item_ip_check">Проверка IP и сети</string>
+    <string name="drawer_item_logs">Журнал событий</string>
+    <string name="drawer_item_about">О приложении</string>
+    <string name="drawer_item_logout">Выйти из аккаунта</string>
+
+    <string name="dialog_theme_title">Тема оформления</string>
+    <string name="theme_dark">Тёмная тема</string>
+    <string name="theme_light">Светлая тема</string>
+
+    <string name="dialog_language_title">Язык интерфейса</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+
+    <string name="dialog_dns_title">Выбор DNS-сервера</string>
+    <string name="dns_option_default">По умолчанию (из конфига)</string>
+    <string name="dns_option_cloudflare">Cloudflare (1.1.1.1)</string>
+    <string name="dns_option_google">Google DNS (8.8.8.8)</string>
+    <string name="dns_option_adguard">AdGuard DNS (94.140.14.14)</string>
+    <string name="msg_dns_updated">DNS обновлён: %1$s</string>
+
+    <string name="dialog_ip_title">Проверка IP и сети</string>
+    <string name="ip_network_type_label">Тип подключения: %1$s</string>
+    <string name="transport_vpn">VPN-туннель активен</string>
+    <string name="transport_wifi">Wi-Fi</string>
+    <string name="transport_cellular">Мобильная сеть</string>
+    <string name="transport_other">Локальная сеть</string>
+    <string name="transport_none">Нет подключения</string>
+    <string name="ip_public_placeholder">Нажмите «Проверить IP», чтобы узнать внешний адрес</string>
+    <string name="ip_checking">Запрос внешнего IP…</string>
+    <string name="ip_result_format">Внешний IP: %1$s\nЛокация: %2$s\nПровайдер: %3$s</string>
+    <string name="ip_unknown_value">—</string>
+    <string name="ip_error_format">Не удалось получить IP: %1$s</string>
+    <string name="btn_check_ip">Проверить IP</string>
+    <string name="btn_close">Закрыть</string>
+
+    <string name="dialog_logs_title">Журнал событий</string>
+    <string name="logs_empty">Событий пока нет.</string>
+    <string name="btn_clear_logs">Очистить</string>
+    <string name="msg_logs_cleared">Журнал очищен</string>
+
+    <string name="about_title">О приложении PulseVPN</string>
+    <string name="about_message">PulseVPN v1.0\nПротокол: WireGuard (UDP)\nБезопасный клиент для защиты интернет-трафика.</string>
+
+    <string name="log_registered">Регистрация аккаунта: %1$s</string>
+    <string name="log_signed_in">Вход в аккаунт: %1$s</string>
+    <string name="log_signed_out">Выход из аккаунта</string>
+    <string name="log_server_selected">Выбран сервер: %1$s</string>
+    <string name="log_custom_server_added">Добавлен свой сервер: %1$s</string>
+    <string name="log_custom_server_deleted">Удалён свой сервер: %1$s</string>
+    <string name="log_dns_changed">Выбран DNS: %1$s</string>
+    <string name="log_connect_check_ok">Проверка доступа пройдена: %1$s</string>
+    <string name="log_connect_sub_denied">Отказ доступа (нужна подписка): %1$s</string>
+    <string name="log_connect_cfg_missing">Не заполнены параметры сервера: %1$s</string>
 </resources>

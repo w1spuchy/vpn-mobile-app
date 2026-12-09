@@ -17,6 +17,7 @@ import com.example.vpnmobileservice.R;
 import com.example.vpnmobileservice.auth.AuthManager;
 import com.example.vpnmobileservice.billing.DemoSubscriptionManager;
 import com.example.vpnmobileservice.billing.SubscriptionManager;
+import com.example.vpnmobileservice.data.ConnectionLogRepository;
 import com.example.vpnmobileservice.data.ServerRepository;
 import com.example.vpnmobileservice.model.VpnServer;
 import com.example.vpnmobileservice.model.WireGuardConfigData;
@@ -88,6 +89,8 @@ public class ServersFragment extends Fragment implements ServerAdapter.OnServerA
         }
 
         if (check.getStatus() == VpnBackendClient.Status.SUBSCRIPTION_REQUIRED) {
+            new ConnectionLogRepository(requireContext())
+                    .addLog(getString(R.string.log_connect_sub_denied, server.getName()));
             Toast.makeText(
                     requireContext(),
                     getString(R.string.err_subscription_required, server.getName()),
@@ -100,6 +103,8 @@ public class ServersFragment extends Fragment implements ServerAdapter.OnServerA
         }
 
         serverRepository.setSelectedServerId(server.getId());
+        new ConnectionLogRepository(requireContext())
+                .addLog(getString(R.string.log_server_selected, server.getName()));
         reloadServers();
         if (getActivity() instanceof MainActivity) {
             ((MainActivity) getActivity()).navigateToTab(R.id.nav_home);
@@ -109,6 +114,8 @@ public class ServersFragment extends Fragment implements ServerAdapter.OnServerA
     @Override
     public void onDeleteCustomServer(VpnServer server) {
         serverRepository.deleteCustomServer(server.getId());
+        new ConnectionLogRepository(requireContext())
+                .addLog(getString(R.string.log_custom_server_deleted, server.getName()));
         reloadServers();
         Toast.makeText(requireContext(), R.string.msg_custom_server_deleted, Toast.LENGTH_SHORT).show();
     }
@@ -168,7 +175,9 @@ public class ServersFragment extends Fragment implements ServerAdapter.OnServerA
                 Toast.makeText(requireContext(), R.string.err_custom_server_fields, Toast.LENGTH_SHORT).show();
                 return;
             }
-            serverRepository.addCustomServer(name, config);
+            VpnServer created = serverRepository.addCustomServer(name, config);
+            new ConnectionLogRepository(requireContext())
+                    .addLog(getString(R.string.log_custom_server_added, created.getName()));
             reloadServers();
             Toast.makeText(requireContext(), R.string.msg_custom_server_added, Toast.LENGTH_SHORT).show();
             dialog.dismiss();

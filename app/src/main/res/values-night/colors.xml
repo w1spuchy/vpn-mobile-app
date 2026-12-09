@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vpn_bg">#FF0B1120</color>
+    <color name="vpn_surface">#FF131C31</color>
+    <color name="vpn_surface_elevated">#FF1B2742</color>
+    <color name="vpn_nav_bg">#FF0F172A</color>
+    <color name="vpn_stroke">#FF263554</color>
+
+    <color name="vpn_accent">#FF3B82F6</color>
+    <color name="vpn_accent_soft">#FF1E3A5F</color>
+    <color name="vpn_connected">#FF22C55E</color>
+    <color name="vpn_connected_soft">#FF143D2B</color>
+    <color name="vpn_connecting">#FFF59E0B</color>
+    <color name="vpn_error">#FFEF4444</color>
+    <color name="vpn_error_soft">#FF3B1820</color>
+
+    <color name="vpn_text_primary">#FFF8FAFC</color>
+    <color name="vpn_text_secondary">#FF94A3B8</color>
+    <color name="vpn_text_muted">#FF64748B</color>
+
+    <color name="badge_free_bg">#FF143D2B</color>
+    <color name="badge_free_text">#FF4ADE80</color>
+    <color name="badge_paid_bg">#FF3F2B11</color>
+    <color name="badge_paid_text">#FFFBBF24</color>
+    <color name="badge_custom_bg">#FF1E3A5F</color>
+    <color name="badge_custom_text">#FF60A5FA</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

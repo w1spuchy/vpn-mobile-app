@@ -17,6 +17,7 @@ import com.example.vpnmobileservice.R;
 import com.example.vpnmobileservice.auth.AuthManager;
 import com.example.vpnmobileservice.billing.DemoSubscriptionManager;
 import com.example.vpnmobileservice.billing.SubscriptionManager;
+import com.example.vpnmobileservice.data.ConnectionLogRepository;
 import com.example.vpnmobileservice.data.ServerRepository;
 import com.example.vpnmobileservice.model.VpnServer;
 import com.example.vpnmobileservice.network.VpnBackendClient;
@@ -111,6 +112,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void handlePowerClick() {
+        ConnectionLogRepository logRepo = new ConnectionLogRepository(requireContext());
         VpnServer server = serverRepository.getSelectedServer();
         VpnBackendClient.ProvisionResult result = backendClient.requestVpnConfiguration(
                 authManager.getAccessToken(),
@@ -127,6 +129,7 @@ public class HomeFragment extends Fragment {
                 return;
 
             case SUBSCRIPTION_REQUIRED:
+                logRepo.addLog(getString(R.string.log_connect_sub_denied, server.getName()));
                 Toast.makeText(
                         requireContext(),
                         getString(R.string.err_subscription_required, server.getName()),
@@ -138,13 +141,20 @@ public class HomeFragment extends Fragment {
                 return;
 
             case CONFIG_MISSING:
+                logRepo.addLog(getString(R.string.log_connect_cfg_missing, server.getName()));
                 tvErrorMessage.setText(R.string.err_default_config_missing);
                 cardError.setVisibility(View.VISIBLE);
                 return;
 
             case GRANTED:
                 cardError.setVisibility(View.GONE);
-                Toast.makeText(requireContext(), R.string.msg_vpn_ready_for_tunnel, Toast.LENGTH_SHORT).show();
+                String activeDns = result.getConfig().getDns();
+                logRepo.addLog(getString(R.string.log_connect_check_ok, server.getName()));
+                Toast.makeText(
+                        requireContext(),
+                        getString(R.string.msg_vpn_ready_for_tunnel, activeDns),
+                        Toast.LENGTH_SHORT
+                ).show();
                 break;
         }
     }

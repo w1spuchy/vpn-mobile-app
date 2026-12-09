@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.vpnmobileservice.R;
 import com.example.vpnmobileservice.auth.AuthManager;
+import com.example.vpnmobileservice.data.ConnectionLogRepository;
 import com.google.android.material.textfield.TextInputEditText;
 
 /**
@@ -56,6 +57,8 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             case SUCCESS:
                 tvLoginError.setVisibility(View.GONE);
+                new ConnectionLogRepository(this)
+                        .addLog(getString(R.string.log_signed_in, authManager.getCurrentLogin()));
                 openMainScreen();
                 break;
             default:

@@ -5,5 +5,6 @@
         android:id="@+id/action_logout"
         android:icon="@drawable/ic_logout"
         android:title="@string/action_logout"
+        app:iconTint="@color/vpn_text_primary"
         app:showAsAction="always" />
 </menu>
