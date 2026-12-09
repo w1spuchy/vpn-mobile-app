@@ -9,10 +9,17 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnImportConfFile"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/btn_import_conf_file" />
+
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:hint="@string/hint_server_name">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -103,6 +110,21 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etClientPrivateKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword|textNoSuggestions"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="@string/hint_preshared_key">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPresharedKey"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textPassword|textNoSuggestions"

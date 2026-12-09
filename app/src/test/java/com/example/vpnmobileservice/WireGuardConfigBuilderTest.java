@@ -21,6 +21,7 @@ public class WireGuardConfigBuilderTest {
     public void build_createsValidWireGuardConfigFromKeyPairs() throws Exception {
         KeyPair clientKeys = new KeyPair();
         KeyPair serverKeys = new KeyPair();
+        KeyPair pskPair = new KeyPair();
 
         WireGuardConfigData data = new WireGuardConfigData(
                 "203.0.113.10:51820",
@@ -28,7 +29,8 @@ public class WireGuardConfigBuilderTest {
                 clientKeys.getPrivateKey().toBase64(),
                 "10.8.0.2/32",
                 "1.1.1.1",
-                "0.0.0.0/0"
+                "0.0.0.0/0",
+                pskPair.getPrivateKey().toBase64()
         );
 
         Config config = WireGuardConfigBuilder.build(data);
@@ -37,6 +39,7 @@ public class WireGuardConfigBuilderTest {
         assertEquals(clientKeys.getPublicKey(), config.getInterface().getKeyPair().getPublicKey());
         assertFalse(config.getPeers().isEmpty());
         assertEquals(serverKeys.getPublicKey(), config.getPeers().get(0).getPublicKey());
+        assertEquals(pskPair.getPrivateKey(), config.getPeers().get(0).getPreSharedKey().orElse(null));
         assertEquals(Integer.valueOf(25), config.getPeers().get(0).getPersistentKeepalive().orElse(0));
     }
 

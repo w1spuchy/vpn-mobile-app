@@ -23,8 +23,9 @@ public class WireGuardConfigDataTest {
                 + "\n"
                 + "[Peer]\n"
                 + "PublicKey = TEST_PUBLIC_KEY_PLACEHOLDER\n"
+                + "PresharedKey = TEST_PRESHARED_KEY_PLACEHOLDER\n"
                 + "Endpoint = 203.0.113.10:51820\n"
-                + "AllowedIPs = 0.0.0.0/0\n";
+                + "AllowedIPs = 0.0.0.0/0, ::/0\n";
 
         WireGuardConfigData data = WireGuardConfigData.fromWireGuardConf(sampleConf);
 
@@ -32,7 +33,9 @@ public class WireGuardConfigDataTest {
         assertEquals("10.8.0.2/24", data.getClientAddress());
         assertEquals("1.1.1.1", data.getDns());
         assertEquals("TEST_PUBLIC_KEY_PLACEHOLDER", data.getServerPublicKey());
+        assertEquals("TEST_PRESHARED_KEY_PLACEHOLDER", data.getPresharedKey());
         assertEquals("203.0.113.10:51820", data.getEndpoint());
+        assertEquals("0.0.0.0/0", data.getAllowedIps());
         assertTrue(data.isComplete());
     }
 
