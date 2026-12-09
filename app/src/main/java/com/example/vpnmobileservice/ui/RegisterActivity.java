@@ -63,8 +63,11 @@ public class RegisterActivity extends AppCompatActivity {
             case EMPTY_FIELDS:
                 showError(R.string.err_auth_empty);
                 return;
-            case SHORT_PASSWORD:
-                showError(R.string.err_auth_short_password);
+            case INVALID_EMAIL:
+                showError(R.string.err_auth_invalid_email);
+                return;
+            case WEAK_PASSWORD:
+                showError(R.string.err_auth_unsave_password);
                 return;
             case PASSWORDS_DO_NOT_MATCH:
                 showError(R.string.err_auth_password_mismatch);
