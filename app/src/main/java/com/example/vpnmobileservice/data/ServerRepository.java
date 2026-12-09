@@ -3,16 +3,16 @@ package com.example.vpnmobileservice.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.example.vpnmobileservice.R;
 import com.example.vpnmobileservice.model.VpnServer;
 import com.example.vpnmobileservice.model.WireGuardConfigData;
+import com.example.vpnmobileservice.settings.AppPreferences;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -27,29 +27,17 @@ public class ServerRepository {
     private static final String KEY_SELECTED_SERVER_ID = "selected_server_id";
     private static final String KEY_CUSTOM_SERVERS_JSON = "custom_servers_json";
 
-    private static final VpnServer DEFAULT_SERVER = new VpnServer(
-            DEFAULT_SERVER_ID,
-            "Нидерланды",
-            "Основной сервер • WireGuard",
-            false,
-            true,
-            false
-    );
-
-    private static final List<VpnServer> PRO_SERVERS = Collections.unmodifiableList(Arrays.asList(
-            new VpnServer("pro_de", "Германия", "Франкфурт • 24 мс", true, false, false),
-            new VpnServer("pro_ch", "Швейцария", "Цюрих • 31 мс", true, false, false),
-            new VpnServer("pro_sg", "Сингапур", "Сингапур • 95 мс", true, false, false),
-            new VpnServer("pro_us", "США", "Нью-Йорк • 88 мс", true, false, false)
-    ));
-
+    private final Context resourceContext;
     private final SharedPreferences prefs;
     private final EnvConfigProvider envConfigProvider;
+    private final AppPreferences appPreferences;
 
     public ServerRepository(Context context) {
+        this.resourceContext = context;
         this.prefs = context.getApplicationContext()
                 .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         this.envConfigProvider = new EnvConfigProvider();
+        this.appPreferences = new AppPreferences(context);
     }
 
     /**
@@ -57,11 +45,42 @@ public class ServerRepository {
      */
     public List<VpnServer> getServers() {
         List<VpnServer> result = new ArrayList<>();
-        result.add(DEFAULT_SERVER);
+        result.add(buildDefaultServer());
         for (CustomServerEntry entry : loadCustomEntries()) {
             result.add(entry.server);
         }
-        result.addAll(PRO_SERVERS);
+        result.add(new VpnServer(
+                "pro_de",
+                resourceContext.getString(R.string.server_de_name),
+                resourceContext.getString(R.string.server_de_sub),
+                true,
+                false,
+                false
+        ));
+        result.add(new VpnServer(
+                "pro_ch",
+                resourceContext.getString(R.string.server_ch_name),
+                resourceContext.getString(R.string.server_ch_sub),
+                true,
+                false,
+                false
+        ));
+        result.add(new VpnServer(
+                "pro_sg",
+                resourceContext.getString(R.string.server_sg_name),
+                resourceContext.getString(R.string.server_sg_sub),
+                true,
+                false,
+                false
+        ));
+        result.add(new VpnServer(
+                "pro_us",
+                resourceContext.getString(R.string.server_us_name),
+                resourceContext.getString(R.string.server_us_sub),
+                true,
+                false,
+                false
+        ));
         return result;
     }
 
@@ -75,7 +94,7 @@ public class ServerRepository {
                 return server;
             }
         }
-        return DEFAULT_SERVER;
+        return buildDefaultServer();
     }
 
     public void setSelectedServerId(String serverId) {
@@ -83,18 +102,28 @@ public class ServerRepository {
     }
 
     /**
-     * Возвращает конфигурацию WireGuard для выбранного сервера.
+     * Возвращает конфигурацию WireGuard для выбранного сервера с учётом выбранного DNS.
      */
     public WireGuardConfigData getConfigForServer(String serverId) {
+        WireGuardConfigData base = null;
         if (DEFAULT_SERVER_ID.equals(serverId)) {
-            return envConfigProvider.getDefaultServerConfig();
-        }
-        for (CustomServerEntry entry : loadCustomEntries()) {
-            if (entry.server.getId().equals(serverId)) {
-                return entry.config;
+            base = envConfigProvider.getDefaultServerConfig();
+        } else {
+            for (CustomServerEntry entry : loadCustomEntries()) {
+                if (entry.server.getId().equals(serverId)) {
+                    base = entry.config;
+                    break;
+                }
             }
         }
-        return new WireGuardConfigData("", "", "", "", WireGuardConfigData.DEFAULT_DNS);
+        if (base == null) {
+            return new WireGuardConfigData("", "", "", "", WireGuardConfigData.DEFAULT_DNS);
+        }
+        String dnsMode = appPreferences.getDnsMode();
+        if (!AppPreferences.DNS_DEFAULT.equals(dnsMode)) {
+            return base.withDns(dnsMode);
+        }
+        return base;
     }
 
     /**
@@ -103,7 +132,8 @@ public class ServerRepository {
     public VpnServer addCustomServer(String name, WireGuardConfigData config) {
         List<CustomServerEntry> entries = loadCustomEntries();
         String id = "custom_" + UUID.randomUUID().toString();
-        String trimmedName = name == null || name.trim().isEmpty() ? "Мой сервер" : name.trim();
+        String fallbackName = resourceContext.getString(R.string.server_custom_fallback);
+        String trimmedName = name == null || name.trim().isEmpty() ? fallbackName : name.trim();
         VpnServer server = new VpnServer(
                 id,
                 trimmedName,
@@ -135,9 +165,21 @@ public class ServerRepository {
         }
     }
 
+    private VpnServer buildDefaultServer() {
+        return new VpnServer(
+                DEFAULT_SERVER_ID,
+                resourceContext.getString(R.string.server_default_name),
+                resourceContext.getString(R.string.server_default_sub),
+                false,
+                true,
+                false
+        );
+    }
+
     private List<CustomServerEntry> loadCustomEntries() {
         List<CustomServerEntry> entries = new ArrayList<>();
         String raw = prefs.getString(KEY_CUSTOM_SERVERS_JSON, "[]");
+        String fallbackName = resourceContext.getString(R.string.server_custom_fallback);
         try {
             JSONArray array = new JSONArray(raw);
             for (int i = 0; i < array.length(); i++) {
@@ -154,7 +196,7 @@ public class ServerRepository {
                 if (!id.isEmpty()) {
                     VpnServer server = new VpnServer(
                             id,
-                            name.isEmpty() ? "Мой сервер" : name,
+                            name.isEmpty() ? fallbackName : name,
                             config.getEndpoint(),
                             false,
                             true,

@@ -1,13 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.VpnMobileService" parent="Theme.MaterialComponents.NoActionBar">
+    <style name="Theme.VpnMobileService" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/vpn_accent</item>
         <item name="colorPrimaryVariant">@color/vpn_bg</item>
-        <item name="colorOnPrimary">@color/vpn_text_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/vpn_connected</item>
         <item name="colorSecondaryVariant">@color/vpn_connected</item>
-        <item name="colorOnSecondary">@color/vpn_bg</item>
+        <item name="colorOnSecondary">@color/white</item>
         <item name="android:windowBackground">@color/vpn_bg</item>
         <item name="android:statusBarColor">@color/vpn_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">@color/vpn_nav_bg</item>
         <item name="colorSurface">@color/vpn_surface</item>
         <item name="colorOnSurface">@color/vpn_text_primary</item>

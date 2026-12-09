@@ -69,4 +69,20 @@ public class WireGuardConfigDataTest {
         assertEquals("10.8.0.2/32", updated.getClientAddress());
         assertEquals("9.9.9.9", updated.getDns());
     }
+
+    @Test
+    public void withDns_overridesDnsServer() {
+        WireGuardConfigData initial = new WireGuardConfigData(
+                "203.0.113.10:51820",
+                "PUB_KEY",
+                "PRIV_KEY",
+                "10.8.0.2/32",
+                "1.1.1.1"
+        );
+        WireGuardConfigData updated = initial.withDns("94.140.14.14");
+
+        assertEquals("94.140.14.14", updated.getDns());
+        assertEquals("203.0.113.10:51820", updated.getEndpoint());
+        assertEquals("0.0.0.0/0", updated.getAllowedIps());
+    }
 }

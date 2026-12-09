@@ -87,7 +87,22 @@ public class WireGuardConfigData {
                 serverPublicKey,
                 clientPrivateKey,
                 clientAddress,
-                dns
+                dns,
+                allowedIps
+        );
+    }
+
+    /**
+     * Возвращает копию конфигурации с переопределённым DNS-сервером.
+     */
+    public WireGuardConfigData withDns(String newDns) {
+        return new WireGuardConfigData(
+                endpoint,
+                serverPublicKey,
+                clientPrivateKey,
+                clientAddress,
+                newDns,
+                allowedIps
         );
     }
 
