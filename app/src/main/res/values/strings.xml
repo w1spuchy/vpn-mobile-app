@@ -15,7 +15,8 @@
     <string name="btn_go_to_register">Нет аккаунта? Зарегистрироваться</string>
 
     <string name="err_auth_empty">Заполните все поля.</string>
-    <string name="err_auth_short_password">Пароль должен содержать не менее 4 символов.</string>
+    <string name="err_auth_invalid_email">Email неверного формата(доступные домены: gmail.com, yandex.ru, mail.ru).</string>
+    <string name="err_auth_unsave_password">Пароль не надежный(Требуется: мин. 8 символов, прописаные и заглавные буквы, цифры).</string>
     <string name="err_auth_password_mismatch">Пароли не совпадают.</string>
     <string name="err_auth_user_exists">Пользователь с таким логином уже зарегистрирован.</string>
     <string name="err_auth_invalid_credentials">Неверный логин или пароль.</string>

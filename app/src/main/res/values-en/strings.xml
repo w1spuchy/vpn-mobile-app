@@ -15,7 +15,8 @@
     <string name="btn_go_to_register">No account? Create one</string>
 
     <string name="err_auth_empty">Please fill in all fields.</string>
-    <string name="err_auth_short_password">Password must be at least 4 characters.</string>
+    <string name="err_auth_invalid_email">Invalid Email(Available domains: gmail.com, yandex.ru, mail.ru).</string>
+    <string name="err_auth_unsave_password">Password is unsave(Required: min. 8 symbols, lowercase and uppercase letters, digits).</string>
     <string name="err_auth_password_mismatch">Passwords do not match.</string>
     <string name="err_auth_user_exists">An account with this username already exists.</string>
     <string name="err_auth_invalid_credentials">Invalid username or password.</string>
