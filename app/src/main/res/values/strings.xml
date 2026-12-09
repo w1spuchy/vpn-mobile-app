@@ -169,4 +169,22 @@
     <string name="log_connect_check_ok">Проверка доступа пройдена: %1$s</string>
     <string name="log_connect_sub_denied">Отказ доступа (нужна подписка): %1$s</string>
     <string name="log_connect_cfg_missing">Не заполнены параметры сервера: %1$s</string>
+    <string name="log_network_lost">Потеряно подключение к сети</string>
+    <string name="log_network_restored">Подключение к сети восстановлено</string>
+
+    <string name="notif_channel_session_name">Активное VPN-соединение</string>
+    <string name="notif_channel_session_desc">Отображает статус работы VPN в фоновом режиме</string>
+    <string name="notif_channel_alerts_name">Оповещения VPN и сети</string>
+    <string name="notif_channel_alerts_desc">Локальные уведомления о подключении и потере интернета</string>
+
+    <string name="notif_foreground_title">PulseVPN активен</string>
+    <string name="notif_foreground_text">Трафик защищён • Сервер: %1$s</string>
+    <string name="notif_action_disconnect">Отключить</string>
+
+    <string name="notif_connected_title">VPN подключён</string>
+    <string name="notif_connected_text">Установлено соединение с сервером «%1$s»</string>
+
+    <string name="notif_no_network_title">Нет подключения к сети</string>
+    <string name="notif_no_network_text">Интернет недоступен. Проверьте Wi-Fi или мобильные данные.</string>
+    <string name="err_no_network">Нет подключения к интернету. Проверьте Wi-Fi или передачу данных.</string>
 </resources>

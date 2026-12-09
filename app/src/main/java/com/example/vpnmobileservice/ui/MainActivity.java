@@ -1,6 +1,9 @@
 package com.example.vpnmobileservice.ui;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -10,17 +13,22 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
 import com.example.vpnmobileservice.R;
+import com.example.vpnmobileservice.VpnApp;
 import com.example.vpnmobileservice.auth.AuthManager;
 import com.example.vpnmobileservice.data.ConnectionLogRepository;
 import com.example.vpnmobileservice.network.IpCheckClient;
+import com.example.vpnmobileservice.notification.VpnNotificationHelper;
 import com.example.vpnmobileservice.settings.AppPreferences;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -42,6 +50,13 @@ public class MainActivity extends AppCompatActivity {
     private DrawerLayout drawerLayout;
     private MaterialToolbar toolbar;
     private BottomNavigationView bottomNav;
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted && !VpnApp.getNetworkMonitor(this).isOnline()) {
+                    new VpnNotificationHelper(this).notifyNetworkLost();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -71,6 +86,16 @@ public class MainActivity extends AppCompatActivity {
         setupDrawerMenu(navigationView);
         setupBackHandler();
         setupBottomNavigation(savedInstanceState);
+        requestNotificationPermissionIfNeeded();
+    }
+
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
     }
 
     @Override

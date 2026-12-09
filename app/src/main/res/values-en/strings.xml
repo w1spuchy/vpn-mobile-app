@@ -169,4 +169,22 @@
     <string name="log_connect_check_ok">Access verified: %1$s</string>
     <string name="log_connect_sub_denied">Access denied (subscription required): %1$s</string>
     <string name="log_connect_cfg_missing">Missing server config: %1$s</string>
+    <string name="log_network_lost">Network connection lost</string>
+    <string name="log_network_restored">Network connection restored</string>
+
+    <string name="notif_channel_session_name">Active VPN Session</string>
+    <string name="notif_channel_session_desc">Shows background VPN protection status</string>
+    <string name="notif_channel_alerts_name">VPN &amp; Network Alerts</string>
+    <string name="notif_channel_alerts_desc">Local notifications for connection events and network loss</string>
+
+    <string name="notif_foreground_title">PulseVPN is active</string>
+    <string name="notif_foreground_text">Traffic protected • Server: %1$s</string>
+    <string name="notif_action_disconnect">Disconnect</string>
+
+    <string name="notif_connected_title">VPN Connected</string>
+    <string name="notif_connected_text">Connected to server "%1$s"</string>
+
+    <string name="notif_no_network_title">No Network Connection</string>
+    <string name="notif_no_network_text">Internet is unavailable. Check Wi-Fi or mobile data.</string>
+    <string name="err_no_network">No internet connection. Please check Wi-Fi or mobile data.</string>
 </resources>
