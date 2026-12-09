@@ -1,0 +1,198 @@
+<resources>
+    <string name="app_name">PulseVPN</string>
+
+    <string name="register_title">Create PulseVPN Account</string>
+    <string name="register_subtitle">Sign up to access VPN protection</string>
+    <string name="btn_register">Create Account</string>
+    <string name="btn_go_to_login">Already have an account? Sign In</string>
+    <string name="hint_confirm_password">Confirm password</string>
+
+    <string name="login_title">Sign In to PulseVPN</string>
+    <string name="login_subtitle">Sign in to retrieve your connection settings</string>
+    <string name="hint_login">Username or Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_sign_in">Sign In</string>
+    <string name="btn_go_to_register">No account? Create one</string>
+
+    <string name="err_auth_empty">Please fill in all fields.</string>
+    <string name="err_auth_short_password">Password must be at least 4 characters.</string>
+    <string name="err_auth_password_mismatch">Passwords do not match.</string>
+    <string name="err_auth_user_exists">An account with this username already exists.</string>
+    <string name="err_auth_invalid_credentials">Invalid username or password.</string>
+
+    <string name="action_logout">Sign Out</string>
+    <string name="logout_confirm_title">Sign Out</string>
+    <string name="logout_confirm_msg">Sign out of the current account?</string>
+
+    <string name="nav_vpn">VPN</string>
+    <string name="nav_servers">Servers</string>
+    <string name="nav_premium">Premium</string>
+
+    <string name="title_vpn">PulseVPN</string>
+    <string name="title_servers">Servers</string>
+    <string name="title_premium">Premium</string>
+
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_disconnecting">Disconnecting…</string>
+    <string name="status_connected">Protected</string>
+    <string name="status_no_network">No Network</string>
+    <string name="status_error">Connection Error</string>
+
+    <string name="hint_tap_to_connect">Tap to connect</string>
+    <string name="hint_tap_to_disconnect">Tap to disconnect</string>
+    <string name="protocol_chip">WireGuard • UDP</string>
+
+    <string name="label_current_location">Selected Location</string>
+    <string name="btn_change_server">Change</string>
+
+    <string name="badge_free">Free</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_custom">My Server</string>
+
+    <string name="server_default_name">Netherlands</string>
+    <string name="server_default_sub">Primary Server • WireGuard</string>
+    <string name="server_de_name">Germany</string>
+    <string name="server_de_sub">Frankfurt • 24 ms</string>
+    <string name="server_ch_name">Switzerland</string>
+    <string name="server_ch_sub">Zurich • 31 ms</string>
+    <string name="server_sg_name">Singapore</string>
+    <string name="server_sg_sub">Singapore • 95 ms</string>
+    <string name="server_us_name">United States</string>
+    <string name="server_us_sub">New York • 88 ms</string>
+    <string name="server_custom_fallback">My Server</string>
+
+    <string name="section_servers_subtitle">Choose a location or add your own WireGuard configuration</string>
+    <string name="btn_add_custom_server">Add Custom Server</string>
+    <string name="btn_delete">Delete</string>
+
+    <string name="dialog_add_server_title">Add Custom Server</string>
+    <string name="hint_server_name">Server Name (e.g. My VPS)</string>
+    <string name="hint_paste_conf">Paste .conf text (optional)</string>
+    <string name="btn_parse_conf">Fill from .conf</string>
+    <string name="hint_endpoint">Server Endpoint (IP:port)</string>
+    <string name="hint_client_address">Client Address (e.g. 10.8.0.2/32)</string>
+    <string name="hint_server_public_key">Server Public Key</string>
+    <string name="hint_client_private_key">Client Private Key</string>
+    <string name="hint_dns">DNS Server (default 1.1.1.1)</string>
+    <string name="btn_save">Add</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <string name="msg_conf_parsed">Fields populated from .conf</string>
+    <string name="msg_conf_parse_empty">Paste .conf text or fill in the fields manually</string>
+    <string name="msg_custom_server_added">Server added and selected</string>
+    <string name="msg_custom_server_deleted">Server removed</string>
+    <string name="err_custom_server_fields">Please provide name, IP:port, keys, and client address.</string>
+    <string name="err_default_config_missing">Server parameters not found in vpn-config.properties. Fill in the local config or add a custom server.</string>
+    <string name="err_subscription_required">Premium subscription is required to connect to "%1$s".</string>
+    <string name="msg_vpn_ready_for_tunnel">Access verified, parameters ready (DNS: %1$s).</string>
+
+    <string name="pro_title">PulseVPN Premium</string>
+    <string name="pro_subtitle">Maximum speed and access to all global locations</string>
+    <string name="pro_benefit_1">Unlimited access to global locations</string>
+    <string name="pro_benefit_2">Next-generation WireGuard protocol</string>
+    <string name="pro_benefit_3">Reliable background protection</string>
+
+    <string name="plan_monthly_title">1 Month</string>
+    <string name="plan_monthly_price">$3.99 / mo</string>
+    <string name="plan_monthly_desc">Monthly billing, cancel anytime</string>
+
+    <string name="plan_yearly_title">1 Year</string>
+    <string name="plan_yearly_price">$24.99 / yr</string>
+    <string name="plan_yearly_desc">$2.08/mo • Save 45%</string>
+
+    <string name="btn_subscribe_now">Get Premium</string>
+    <string name="pay_sheet_title">Subscription Checkout</string>
+    <string name="pay_sheet_app_name">PulseVPN Premium</string>
+    <string name="pay_sheet_confirm">Subscribe</string>
+    <string name="sub_error_title">Subscription Error</string>
+    <string name="sub_error_msg">Could not activate "%1$s": payment service is currently unavailable. Please try again later.</string>
+    <string name="ok">OK</string>
+
+    <!-- Sidebar & Settings -->
+    <string name="drawer_open">Open menu</string>
+    <string name="drawer_close">Close menu</string>
+    <string name="drawer_header_subtitle">Account: %1$s</string>
+
+    <string name="drawer_item_theme">Appearance</string>
+    <string name="drawer_item_language">Language</string>
+    <string name="drawer_item_dns">DNS Server</string>
+    <string name="drawer_item_ip_check">IP &amp; Network Check</string>
+    <string name="drawer_item_logs">Event Log</string>
+    <string name="drawer_item_about">About</string>
+    <string name="drawer_item_logout">Sign Out</string>
+
+    <string name="dialog_theme_title">Appearance</string>
+    <string name="theme_dark">Dark Theme</string>
+    <string name="theme_light">Light Theme</string>
+
+    <string name="dialog_language_title">Language</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+
+    <string name="dialog_dns_title">Select DNS Server</string>
+    <string name="dns_option_default">Default (from server config)</string>
+    <string name="dns_option_cloudflare">Cloudflare (1.1.1.1)</string>
+    <string name="dns_option_google">Google DNS (8.8.8.8)</string>
+    <string name="dns_option_adguard">AdGuard DNS (94.140.14.14)</string>
+    <string name="msg_dns_updated">DNS updated: %1$s</string>
+
+    <string name="dialog_ip_title">IP &amp; Network Check</string>
+    <string name="ip_network_type_label">Connection type: %1$s</string>
+    <string name="transport_vpn">VPN tunnel active</string>
+    <string name="transport_wifi">Wi-Fi</string>
+    <string name="transport_cellular">Mobile data</string>
+    <string name="transport_other">Local network</string>
+    <string name="transport_none">No connection</string>
+    <string name="ip_public_placeholder">Tap "Check IP" to query your public address</string>
+    <string name="ip_checking">Checking public IP…</string>
+    <string name="ip_result_format">Public IP: %1$s\nLocation: %2$s\nProvider: %3$s</string>
+    <string name="ip_unknown_value">—</string>
+    <string name="ip_error_format">Failed to check IP: %1$s</string>
+    <string name="btn_check_ip">Check IP</string>
+    <string name="btn_close">Close</string>
+
+    <string name="dialog_logs_title">Event Log</string>
+    <string name="logs_empty">No events recorded yet.</string>
+    <string name="btn_clear_logs">Clear</string>
+    <string name="msg_logs_cleared">Event log cleared</string>
+
+    <string name="about_title">About PulseVPN</string>
+    <string name="about_message">PulseVPN v1.0\nProtocol: WireGuard (UDP)\nSecure client for encrypted internet routing.</string>
+
+    <string name="log_registered">Account created: %1$s</string>
+    <string name="log_signed_in">Signed in: %1$s</string>
+    <string name="log_signed_out">Signed out</string>
+    <string name="log_server_selected">Server selected: %1$s</string>
+    <string name="log_custom_server_added">Custom server added: %1$s</string>
+    <string name="log_custom_server_deleted">Custom server removed: %1$s</string>
+    <string name="log_dns_changed">DNS changed: %1$s</string>
+    <string name="log_connect_check_ok">Access verified: %1$s</string>
+    <string name="log_connect_sub_denied">Access denied (subscription required): %1$s</string>
+    <string name="log_connect_cfg_missing">Missing server config: %1$s</string>
+    <string name="log_network_lost">Network connection lost</string>
+    <string name="log_network_restored">Network connection restored</string>
+
+    <string name="notif_channel_session_name">Active VPN Session</string>
+    <string name="notif_channel_session_desc">Shows background VPN protection status</string>
+    <string name="notif_channel_alerts_name">VPN &amp; Network Alerts</string>
+    <string name="notif_channel_alerts_desc">Local notifications for connection events and network loss</string>
+
+    <string name="notif_foreground_title">PulseVPN is active</string>
+    <string name="notif_foreground_text">Traffic protected • Server: %1$s</string>
+    <string name="notif_action_disconnect">Disconnect</string>
+
+    <string name="notif_connected_title">VPN Connected</string>
+    <string name="notif_connected_text">Connected to server "%1$s"</string>
+
+    <string name="notif_no_network_title">No Network Connection</string>
+    <string name="notif_no_network_text">Internet is unavailable. Check Wi-Fi or mobile data.</string>
+    <string name="err_no_network">No internet connection. Please check Wi-Fi or mobile data.</string>
+
+    <string name="err_vpn_permission_denied">VPN connection permission was denied.</string>
+    <string name="err_vpn_bad_config">Invalid WireGuard configuration: check keys, IP:port, and client address.</string>
+    <string name="err_vpn_start_failed">Failed to start VPN tunnel: %1$s</string>
+    <string name="log_vpn_connected">VPN connected: %1$s</string>
+    <string name="log_vpn_disconnected">VPN disconnected</string>
+    <string name="log_vpn_error">VPN error: %1$s</string>
+</resources>

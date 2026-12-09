@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/group_settings">
+        <item
+            android:id="@+id/drawer_theme"
+            android:icon="@drawable/ic_theme"
+            android:title="@string/drawer_item_theme" />
+        <item
+            android:id="@+id/drawer_language"
+            android:icon="@drawable/ic_language"
+            android:title="@string/drawer_item_language" />
+        <item
+            android:id="@+id/drawer_dns"
+            android:icon="@drawable/ic_dns"
+            android:title="@string/drawer_item_dns" />
+    </group>
+
+    <group android:id="@+id/group_tools">
+        <item
+            android:id="@+id/drawer_ip_check"
+            android:icon="@drawable/ic_ip_network"
+            android:title="@string/drawer_item_ip_check" />
+        <item
+            android:id="@+id/drawer_logs"
+            android:icon="@drawable/ic_history"
+            android:title="@string/drawer_item_logs" />
+        <item
+            android:id="@+id/drawer_about"
+            android:icon="@drawable/ic_info"
+            android:title="@string/drawer_item_about" />
+    </group>
+
+    <group android:id="@+id/group_account">
+        <item
+            android:id="@+id/drawer_logout"
+            android:icon="@drawable/ic_logout"
+            android:title="@string/drawer_item_logout" />
+    </group>
+</menu>

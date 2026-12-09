@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_vpn_shield"
+        android:title="@string/nav_vpn" />
+    <item
+        android:id="@+id/nav_servers"
+        android:icon="@drawable/ic_servers"
+        android:title="@string/nav_servers" />
+    <item
+        android:id="@+id/nav_premium"
+        android:icon="@drawable/ic_crown_pro"
+        android:title="@string/nav_premium" />
+</menu>
