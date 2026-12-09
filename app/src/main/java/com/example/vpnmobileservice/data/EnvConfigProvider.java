@@ -16,7 +16,8 @@ public class EnvConfigProvider {
                 BuildConfig.DEFAULT_WG_CLIENT_PRIVATE_KEY,
                 BuildConfig.DEFAULT_WG_CLIENT_ADDRESS,
                 BuildConfig.DEFAULT_WG_DNS,
-                BuildConfig.DEFAULT_WG_ALLOWED_IPS
+                BuildConfig.DEFAULT_WG_ALLOWED_IPS,
+                BuildConfig.DEFAULT_WG_PRESHARED_KEY
         );
     }
 }
