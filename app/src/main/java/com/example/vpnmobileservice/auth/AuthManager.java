@@ -20,8 +20,7 @@ public class AuthManager {
     public enum AuthResult {
         SUCCESS,
         EMPTY_FIELDS,
-        INVALID_EMAIL,
-        WEAK_PASSWORD,
+        SHORT_PASSWORD,
         PASSWORDS_DO_NOT_MATCH,
         USER_ALREADY_EXISTS,
         INVALID_CREDENTIALS
@@ -73,16 +72,11 @@ public class AuthManager {
         if (cleanLogin.isEmpty() || cleanPassword.isEmpty() || cleanConfirm.isEmpty()) {
             return AuthResult.EMPTY_FIELDS;
         }
-        if (!cleanPassword.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$")) {
-            return AuthResult.WEAK_PASSWORD;
+        if (cleanPassword.length() < 4) {
+            return AuthResult.SHORT_PASSWORD;
         }
         if (!cleanPassword.equals(cleanConfirm)) {
             return AuthResult.PASSWORDS_DO_NOT_MATCH;
-        }
-        if (login.contains("@")) {
-            if (!login.matches("(?i)^[A-Za-z0-9._%+-]+@(gmail\\.com|mail\\.ru|yandex\\.ru)$")) {
-                return AuthResult.INVALID_EMAIL;
-            }
         }
 
         JSONObject users = loadUsersObject();
