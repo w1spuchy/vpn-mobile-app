@@ -68,17 +68,21 @@
 
     <string name="dialog_add_server_title">Добавить свой сервер</string>
     <string name="hint_server_name">Название сервера (например, Мой VPS)</string>
-    <string name="hint_paste_conf">Вставьте текст .conf (необязательно)</string>
-    <string name="btn_parse_conf">Заполнить из .conf</string>
+    <string name="btn_import_conf_file">Выбрать файл .conf</string>
+    <string name="hint_paste_conf">Или вставьте текст .conf</string>
+    <string name="btn_parse_conf">Заполнить поля из текста .conf</string>
     <string name="hint_endpoint">Адрес сервера (IP:порт)</string>
     <string name="hint_client_address">Адрес клиента (например, 10.8.0.2/32)</string>
     <string name="hint_server_public_key">Публичный ключ сервера</string>
     <string name="hint_client_private_key">Приватный ключ клиента</string>
+    <string name="hint_preshared_key">PresharedKey (необязательно)</string>
     <string name="hint_dns">DNS-сервер (по умолчанию 1.1.1.1)</string>
     <string name="btn_save">Добавить</string>
     <string name="btn_cancel">Отмена</string>
 
     <string name="msg_conf_parsed">Поля заполнены из .conf</string>
+    <string name="msg_conf_file_loaded">Файл .conf успешно импортирован</string>
+    <string name="err_conf_file_read">Не удалось прочитать выбранный файл .conf</string>
     <string name="msg_conf_parse_empty">Вставьте текст .conf или заполните поля вручную</string>
     <string name="msg_custom_server_added">Сервер добавлен и выбран</string>
     <string name="msg_custom_server_deleted">Сервер удалён</string>

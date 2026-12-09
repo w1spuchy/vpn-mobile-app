@@ -187,9 +187,30 @@ public class WireGuardConfigData {
                 clientPrivateKey,
                 clientAddress,
                 dns,
-                allowedIps,
+                normalizeAllowedIps(allowedIps, clientAddress),
                 presharedKey
         );
+    }
+
+    private static String normalizeAllowedIps(String rawAllowedIps, String clientAddr) {
+        if (rawAllowedIps == null || rawAllowedIps.trim().isEmpty()) {
+            return DEFAULT_ALLOWED_IPS;
+        }
+        boolean clientHasIpv6 = clientAddr != null && clientAddr.contains(":");
+        if (clientHasIpv6) {
+            return rawAllowedIps.trim();
+        }
+        StringBuilder filtered = new StringBuilder();
+        for (String part : rawAllowedIps.split(",")) {
+            String token = part.trim();
+            if (!token.isEmpty() && !token.contains(":")) {
+                if (filtered.length() > 0) {
+                    filtered.append(", ");
+                }
+                filtered.append(token);
+            }
+        }
+        return filtered.length() > 0 ? filtered.toString() : DEFAULT_ALLOWED_IPS;
     }
 
     private static String stripComment(String line) {

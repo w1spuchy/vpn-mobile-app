@@ -191,7 +191,9 @@ public class ServerRepository {
                         obj.optString("serverPublicKey"),
                         obj.optString("clientPrivateKey"),
                         obj.optString("clientAddress"),
-                        obj.optString("dns", WireGuardConfigData.DEFAULT_DNS)
+                        obj.optString("dns", WireGuardConfigData.DEFAULT_DNS),
+                        obj.optString("allowedIps", WireGuardConfigData.DEFAULT_ALLOWED_IPS),
+                        obj.optString("presharedKey", "")
                 );
                 if (!id.isEmpty()) {
                     VpnServer server = new VpnServer(
@@ -223,6 +225,8 @@ public class ServerRepository {
                 obj.put("clientPrivateKey", entry.config.getClientPrivateKey());
                 obj.put("clientAddress", entry.config.getClientAddress());
                 obj.put("dns", entry.config.getDns());
+                obj.put("allowedIps", entry.config.getAllowedIps());
+                obj.put("presharedKey", entry.config.getPresharedKey());
                 array.put(obj);
             } catch (JSONException ignored) {
             }

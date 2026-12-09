@@ -68,17 +68,21 @@
 
     <string name="dialog_add_server_title">Add Custom Server</string>
     <string name="hint_server_name">Server Name (e.g. My VPS)</string>
-    <string name="hint_paste_conf">Paste .conf text (optional)</string>
-    <string name="btn_parse_conf">Fill from .conf</string>
+    <string name="btn_import_conf_file">Choose .conf file</string>
+    <string name="hint_paste_conf">Or paste .conf text</string>
+    <string name="btn_parse_conf">Fill fields from .conf text</string>
     <string name="hint_endpoint">Server Endpoint (IP:port)</string>
     <string name="hint_client_address">Client Address (e.g. 10.8.0.2/32)</string>
     <string name="hint_server_public_key">Server Public Key</string>
     <string name="hint_client_private_key">Client Private Key</string>
+    <string name="hint_preshared_key">PresharedKey (optional)</string>
     <string name="hint_dns">DNS Server (default 1.1.1.1)</string>
     <string name="btn_save">Add</string>
     <string name="btn_cancel">Cancel</string>
 
     <string name="msg_conf_parsed">Fields populated from .conf</string>
+    <string name="msg_conf_file_loaded">.conf file imported</string>
+    <string name="err_conf_file_read">Failed to read selected .conf file</string>
     <string name="msg_conf_parse_empty">Paste .conf text or fill in the fields manually</string>
     <string name="msg_custom_server_added">Server added and selected</string>
     <string name="msg_custom_server_deleted">Server removed</string>
