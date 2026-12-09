@@ -27,7 +27,7 @@ public class VpnBackendClientTest {
 
     @Test
     public void requestVpnConfiguration_requiresAuthWhenTokenMissing() {
-        VpnServer freeServer = new VpnServer("default_wg", "Нидерланды", "Основной", false, true, false);
+        VpnServer freeServer = new VpnServer("default_wg", "Польша", "Основной", false, true, false);
         VpnBackendClient.ProvisionResult result =
                 client.requestVpnConfiguration("", false, freeServer, validConfig);
 
@@ -47,7 +47,7 @@ public class VpnBackendClientTest {
 
     @Test
     public void requestVpnConfiguration_returnsConfigMissingWhenEnvIncomplete() {
-        VpnServer freeServer = new VpnServer("default_wg", "Нидерланды", "Основной", false, true, false);
+        VpnServer freeServer = new VpnServer("default_wg", "Польша", "Основной", false, true, false);
         WireGuardConfigData emptyConfig = new WireGuardConfigData("", "", "", "", "");
 
         VpnBackendClient.ProvisionResult result =
@@ -58,7 +58,7 @@ public class VpnBackendClientTest {
 
     @Test
     public void requestVpnConfiguration_grantsFreeServerWithValidConfig() {
-        VpnServer freeServer = new VpnServer("default_wg", "Нидерланды", "Основной", false, true, false);
+        VpnServer freeServer = new VpnServer("default_wg", "Польша", "Основной", false, true, false);
 
         VpnBackendClient.ProvisionResult result =
                 client.requestVpnConfiguration("local_token_123", false, freeServer, validConfig);

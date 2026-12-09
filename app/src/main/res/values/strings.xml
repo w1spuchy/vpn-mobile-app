@@ -50,7 +50,7 @@
     <string name="badge_pro">PRO</string>
     <string name="badge_custom">Мой сервер</string>
 
-    <string name="server_default_name">Нидерланды</string>
+    <string name="server_default_name">Польша</string>
     <string name="server_default_sub">Основной сервер • WireGuard</string>
     <string name="server_de_name">Германия</string>
     <string name="server_de_sub">Франкфурт • 24 мс</string>

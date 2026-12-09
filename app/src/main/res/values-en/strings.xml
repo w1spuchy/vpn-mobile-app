@@ -50,7 +50,7 @@
     <string name="badge_pro">PRO</string>
     <string name="badge_custom">My Server</string>
 
-    <string name="server_default_name">Netherlands</string>
+    <string name="server_default_name">Poland</string>
     <string name="server_default_sub">Primary Server • WireGuard</string>
     <string name="server_de_name">Germany</string>
     <string name="server_de_sub">Frankfurt • 24 ms</string>
