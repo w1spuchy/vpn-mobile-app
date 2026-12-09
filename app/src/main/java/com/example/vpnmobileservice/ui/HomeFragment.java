@@ -1,13 +1,20 @@
 package com.example.vpnmobileservice.ui;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -21,15 +28,17 @@ import com.example.vpnmobileservice.billing.SubscriptionManager;
 import com.example.vpnmobileservice.data.ConnectionLogRepository;
 import com.example.vpnmobileservice.data.ServerRepository;
 import com.example.vpnmobileservice.model.VpnServer;
+import com.example.vpnmobileservice.model.WireGuardConfigData;
 import com.example.vpnmobileservice.network.NetworkMonitor;
 import com.example.vpnmobileservice.network.VpnBackendClient;
 import com.example.vpnmobileservice.notification.VpnNotificationHelper;
+import com.example.vpnmobileservice.vpn.VpnTunnelManager;
 import com.google.android.material.card.MaterialCardView;
 
 /**
- * Главная вкладка VPN: статус подключения и сети, круглая кнопка питания и выбранный сервер.
+ * Главная вкладка VPN: управление реальным WireGuard-туннелем, отображение статуса и ошибок.
  */
-public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
+public class HomeFragment extends Fragment implements NetworkMonitor.Listener, VpnTunnelManager.Listener {
 
     private AuthManager authManager;
     private ServerRepository serverRepository;
@@ -37,9 +46,13 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
     private VpnBackendClient backendClient;
     private NetworkMonitor networkMonitor;
     private VpnNotificationHelper notificationHelper;
+    private VpnTunnelManager vpnTunnelManager;
 
     private TextView tvStatusTitle;
     private View viewStatusDot;
+    private FrameLayout btnPowerOuter;
+    private LinearLayout btnPowerInner;
+    private ImageView ivPowerIcon;
     private TextView tvPowerLabel;
     private TextView tvPowerHint;
     private MaterialCardView cardError;
@@ -47,7 +60,26 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
     private TextView tvServerName;
     private TextView tvServerBadge;
     private TextView tvServerCountry;
-    private FrameLayout btnPowerOuter;
+
+    private VpnServer pendingServer;
+    private WireGuardConfigData pendingConfig;
+
+    private final ActivityResultLauncher<Intent> vpnPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (!isAdded()) {
+                    return;
+                }
+                if (result.getResultCode() == Activity.RESULT_OK
+                        && pendingServer != null
+                        && pendingConfig != null) {
+                    cardError.setVisibility(View.GONE);
+                    vpnTunnelManager.connect(pendingServer, pendingConfig);
+                } else {
+                    showError(getString(R.string.err_vpn_permission_denied));
+                }
+                pendingServer = null;
+                pendingConfig = null;
+            });
 
     @Nullable
     @Override
@@ -68,9 +100,13 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
         backendClient = new VpnBackendClient();
         networkMonitor = VpnApp.getNetworkMonitor(requireContext());
         notificationHelper = new VpnNotificationHelper(requireContext());
+        vpnTunnelManager = VpnApp.getVpnTunnelManager(requireContext());
 
         tvStatusTitle = view.findViewById(R.id.tvStatusTitle);
         viewStatusDot = view.findViewById(R.id.viewStatusDot);
+        btnPowerOuter = view.findViewById(R.id.btnPowerOuter);
+        btnPowerInner = view.findViewById(R.id.btnPowerInner);
+        ivPowerIcon = view.findViewById(R.id.ivPowerIcon);
         tvPowerLabel = view.findViewById(R.id.tvPowerLabel);
         tvPowerHint = view.findViewById(R.id.tvPowerHint);
         cardError = view.findViewById(R.id.cardError);
@@ -78,7 +114,6 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
         tvServerName = view.findViewById(R.id.tvServerName);
         tvServerBadge = view.findViewById(R.id.tvServerBadge);
         tvServerCountry = view.findViewById(R.id.tvServerCountry);
-        btnPowerOuter = view.findViewById(R.id.btnPowerOuter);
 
         btnPowerOuter.setOnClickListener(v -> handlePowerClick());
         view.findViewById(R.id.cardSelectedServer).setOnClickListener(v -> {
@@ -92,10 +127,12 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
     public void onStart() {
         super.onStart();
         networkMonitor.addListener(this);
+        vpnTunnelManager.addListener(this);
     }
 
     @Override
     public void onStop() {
+        vpnTunnelManager.removeListener(this);
         networkMonitor.removeListener(this);
         super.onStop();
     }
@@ -103,7 +140,8 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
     @Override
     public void onResume() {
         super.onResume();
-        refreshUi();
+        refreshServerCard();
+        renderConnectionState(vpnTunnelManager.getCurrentState(), null);
     }
 
     @Override
@@ -115,10 +153,22 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
                 && getString(R.string.err_no_network).contentEquals(tvErrorMessage.getText())) {
             cardError.setVisibility(View.GONE);
         }
-        updateStatusIndicator(isOnline);
+        renderConnectionState(vpnTunnelManager.getCurrentState(), null);
     }
 
-    private void refreshUi() {
+    @Override
+    public void onVpnStateChanged(
+            @NonNull VpnTunnelManager.State state,
+            @Nullable String activeServerName,
+            @Nullable String errorMessage
+    ) {
+        if (!isAdded()) {
+            return;
+        }
+        renderConnectionState(state, errorMessage);
+    }
+
+    private void refreshServerCard() {
         VpnServer server = serverRepository.getSelectedServer();
         tvServerName.setText(server.getName());
         tvServerCountry.setText(server.getSubtitle());
@@ -134,29 +184,104 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
             tvServerBadge.getBackground().setTint(
                     ContextCompat.getColor(requireContext(), R.color.badge_free_bg));
         }
-
-        updateStatusIndicator(networkMonitor.isOnline());
-        tvPowerLabel.setText("START");
-        tvPowerHint.setText(R.string.hint_tap_to_connect);
     }
 
-    private void updateStatusIndicator(boolean isOnline) {
-        if (!isOnline) {
-            tvStatusTitle.setText(R.string.status_no_network);
-            viewStatusDot.getBackground().setTint(
-                    ContextCompat.getColor(requireContext(), R.color.vpn_error));
-        } else {
-            tvStatusTitle.setText(R.string.status_disconnected);
-            viewStatusDot.getBackground().setTint(
-                    ContextCompat.getColor(requireContext(), R.color.vpn_text_secondary));
+    private void renderConnectionState(VpnTunnelManager.State state, @Nullable String errorMessage) {
+        boolean isOnline = networkMonitor.isOnline();
+
+        switch (state) {
+            case CONNECTING:
+                btnPowerOuter.setEnabled(false);
+                tvStatusTitle.setText(R.string.status_connecting);
+                setDotColor(R.color.vpn_connecting);
+                applyPowerButtonStyle(false);
+                tvPowerLabel.setText("…");
+                tvPowerHint.setText(R.string.status_connecting);
+                break;
+
+            case DISCONNECTING:
+                btnPowerOuter.setEnabled(false);
+                tvStatusTitle.setText(R.string.status_disconnecting);
+                setDotColor(R.color.vpn_connecting);
+                applyPowerButtonStyle(false);
+                tvPowerLabel.setText("…");
+                tvPowerHint.setText(R.string.status_disconnecting);
+                break;
+
+            case CONNECTED:
+                btnPowerOuter.setEnabled(true);
+                cardError.setVisibility(View.GONE);
+                if (!isOnline) {
+                    tvStatusTitle.setText(R.string.status_no_network);
+                    setDotColor(R.color.vpn_error);
+                } else {
+                    tvStatusTitle.setText(R.string.status_connected);
+                    setDotColor(R.color.vpn_connected);
+                }
+                applyPowerButtonStyle(true);
+                tvPowerLabel.setText("STOP");
+                tvPowerHint.setText(R.string.hint_tap_to_disconnect);
+                break;
+
+            case ERROR:
+                btnPowerOuter.setEnabled(true);
+                tvStatusTitle.setText(R.string.status_error);
+                setDotColor(R.color.vpn_error);
+                applyPowerButtonStyle(false);
+                tvPowerLabel.setText("START");
+                tvPowerHint.setText(R.string.hint_tap_to_connect);
+                if (errorMessage != null && !errorMessage.isEmpty()) {
+                    showError(errorMessage);
+                }
+                break;
+
+            case DISCONNECTED:
+            default:
+                btnPowerOuter.setEnabled(true);
+                if (!isOnline) {
+                    tvStatusTitle.setText(R.string.status_no_network);
+                    setDotColor(R.color.vpn_error);
+                } else {
+                    tvStatusTitle.setText(R.string.status_disconnected);
+                    setDotColor(R.color.vpn_text_secondary);
+                }
+                applyPowerButtonStyle(false);
+                tvPowerLabel.setText("START");
+                tvPowerHint.setText(R.string.hint_tap_to_connect);
+                break;
         }
     }
 
+    private void applyPowerButtonStyle(boolean connected) {
+        btnPowerOuter.setBackgroundResource(connected
+                ? R.drawable.bg_power_ring_connected
+                : R.drawable.bg_power_ring_disconnected);
+        btnPowerInner.setBackgroundResource(connected
+                ? R.drawable.bg_power_button_connected
+                : R.drawable.bg_power_button_disconnected);
+
+        int contentColor = ContextCompat.getColor(
+                requireContext(),
+                connected ? R.color.white : R.color.vpn_text_primary
+        );
+        ivPowerIcon.setImageTintList(ColorStateList.valueOf(contentColor));
+        tvPowerLabel.setTextColor(contentColor);
+    }
+
+    private void setDotColor(int colorRes) {
+        viewStatusDot.getBackground().setTint(ContextCompat.getColor(requireContext(), colorRes));
+    }
+
     private void handlePowerClick() {
+        VpnTunnelManager.State state = vpnTunnelManager.getCurrentState();
+        if (state == VpnTunnelManager.State.CONNECTED || state == VpnTunnelManager.State.CONNECTING) {
+            vpnTunnelManager.disconnect();
+            return;
+        }
+
         if (!networkMonitor.isOnline()) {
             notificationHelper.notifyNetworkLost();
-            tvErrorMessage.setText(R.string.err_no_network);
-            cardError.setVisibility(View.VISIBLE);
+            showError(getString(R.string.err_no_network));
             return;
         }
 
@@ -190,20 +315,28 @@ public class HomeFragment extends Fragment implements NetworkMonitor.Listener {
 
             case CONFIG_MISSING:
                 logRepo.addLog(getString(R.string.log_connect_cfg_missing, server.getName()));
-                tvErrorMessage.setText(R.string.err_default_config_missing);
-                cardError.setVisibility(View.VISIBLE);
+                showError(getString(R.string.err_default_config_missing));
                 return;
 
             case GRANTED:
                 cardError.setVisibility(View.GONE);
-                String activeDns = result.getConfig().getDns();
+                WireGuardConfigData wgConfig = result.getConfig();
                 logRepo.addLog(getString(R.string.log_connect_check_ok, server.getName()));
-                Toast.makeText(
-                        requireContext(),
-                        getString(R.string.msg_vpn_ready_for_tunnel, activeDns),
-                        Toast.LENGTH_SHORT
-                ).show();
+
+                Intent prepareIntent = vpnTunnelManager.prepareVpnPermission(requireContext());
+                if (prepareIntent != null) {
+                    pendingServer = server;
+                    pendingConfig = wgConfig;
+                    vpnPermissionLauncher.launch(prepareIntent);
+                } else {
+                    vpnTunnelManager.connect(server, wgConfig);
+                }
                 break;
         }
+    }
+
+    private void showError(String message) {
+        tvErrorMessage.setText(message);
+        cardError.setVisibility(View.VISIBLE);
     }
 }

@@ -37,6 +37,7 @@ android {
         buildConfigField("String", "DEFAULT_WG_CLIENT_ADDRESS", buildConfigQuote(vpnConfigProps.getProperty("WG_CLIENT_ADDRESS")))
         buildConfigField("String", "DEFAULT_WG_DNS", buildConfigQuote(vpnConfigProps.getProperty("WG_DNS", "1.1.1.1")))
         buildConfigField("String", "DEFAULT_WG_ALLOWED_IPS", buildConfigQuote(vpnConfigProps.getProperty("WG_ALLOWED_IPS", "0.0.0.0/0")))
+        buildConfigField("String", "DEFAULT_WG_PRESHARED_KEY", buildConfigQuote(vpnConfigProps.getProperty("WG_PRESHARED_KEY", "")))
     }
 
     buildFeatures {

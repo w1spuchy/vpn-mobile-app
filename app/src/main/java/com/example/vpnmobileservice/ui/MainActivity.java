@@ -128,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
      * Сбрасывает локальную авторизацию и возвращает на стартовый экран.
      */
     public void performLogout() {
+        VpnApp.getVpnTunnelManager(this).disconnect();
         logRepository.addLog(getString(R.string.log_signed_out));
         authManager.logout();
         redirectToAuth();

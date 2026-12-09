@@ -15,6 +15,7 @@ public class WireGuardConfigData {
     private final String clientAddress;
     private final String dns;
     private final String allowedIps;
+    private final String presharedKey;
 
     public WireGuardConfigData(
             String endpoint,
@@ -23,7 +24,7 @@ public class WireGuardConfigData {
             String clientAddress,
             String dns
     ) {
-        this(endpoint, serverPublicKey, clientPrivateKey, clientAddress, dns, DEFAULT_ALLOWED_IPS);
+        this(endpoint, serverPublicKey, clientPrivateKey, clientAddress, dns, DEFAULT_ALLOWED_IPS, "");
     }
 
     public WireGuardConfigData(
@@ -34,6 +35,18 @@ public class WireGuardConfigData {
             String dns,
             String allowedIps
     ) {
+        this(endpoint, serverPublicKey, clientPrivateKey, clientAddress, dns, allowedIps, "");
+    }
+
+    public WireGuardConfigData(
+            String endpoint,
+            String serverPublicKey,
+            String clientPrivateKey,
+            String clientAddress,
+            String dns,
+            String allowedIps,
+            String presharedKey
+    ) {
         this.endpoint = safeTrim(endpoint);
         this.serverPublicKey = safeTrim(serverPublicKey);
         this.clientPrivateKey = safeTrim(clientPrivateKey);
@@ -42,6 +55,7 @@ public class WireGuardConfigData {
         this.dns = trimmedDns.isEmpty() ? DEFAULT_DNS : trimmedDns;
         String trimmedAllowed = safeTrim(allowedIps);
         this.allowedIps = trimmedAllowed.isEmpty() ? DEFAULT_ALLOWED_IPS : trimmedAllowed;
+        this.presharedKey = safeTrim(presharedKey);
     }
 
     public String getEndpoint() {
@@ -68,6 +82,10 @@ public class WireGuardConfigData {
         return allowedIps;
     }
 
+    public String getPresharedKey() {
+        return presharedKey;
+    }
+
     /**
      * Проверяет, что заполнены все обязательные поля для запуска туннеля.
      */
@@ -88,7 +106,8 @@ public class WireGuardConfigData {
                 clientPrivateKey,
                 clientAddress,
                 dns,
-                allowedIps
+                allowedIps,
+                presharedKey
         );
     }
 
@@ -102,13 +121,13 @@ public class WireGuardConfigData {
                 clientPrivateKey,
                 clientAddress,
                 newDns,
-                allowedIps
+                allowedIps,
+                presharedKey
         );
     }
 
     /**
      * Разбирает стандартный текст клиентского .conf-файла WireGuard.
-     * Выбирает только нужные поля ([Interface] PrivateKey, Address, DNS и [Peer] PublicKey, Endpoint).
      */
     public static WireGuardConfigData fromWireGuardConf(String confText) {
         String endpoint = "";
@@ -116,6 +135,8 @@ public class WireGuardConfigData {
         String clientPrivateKey = "";
         String clientAddress = "";
         String dns = DEFAULT_DNS;
+        String allowedIps = DEFAULT_ALLOWED_IPS;
+        String presharedKey = "";
 
         if (confText == null || confText.trim().isEmpty()) {
             return new WireGuardConfigData("", "", "", "", DEFAULT_DNS);
@@ -150,8 +171,12 @@ public class WireGuardConfigData {
             } else if ("peer".equals(section)) {
                 if ("publickey".equals(key)) {
                     serverPublicKey = value;
+                } else if ("presharedkey".equals(key)) {
+                    presharedKey = value;
                 } else if ("endpoint".equals(key)) {
                     endpoint = value;
+                } else if ("allowedips".equals(key) && !value.isEmpty()) {
+                    allowedIps = value;
                 }
             }
         }
@@ -161,7 +186,9 @@ public class WireGuardConfigData {
                 serverPublicKey,
                 clientPrivateKey,
                 clientAddress,
-                dns
+                dns,
+                allowedIps,
+                presharedKey
         );
     }
 

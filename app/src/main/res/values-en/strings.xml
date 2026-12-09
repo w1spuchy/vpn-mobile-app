@@ -34,6 +34,7 @@
 
     <string name="status_disconnected">Disconnected</string>
     <string name="status_connecting">Connecting…</string>
+    <string name="status_disconnecting">Disconnecting…</string>
     <string name="status_connected">Protected</string>
     <string name="status_no_network">No Network</string>
     <string name="status_error">Connection Error</string>
@@ -187,4 +188,11 @@
     <string name="notif_no_network_title">No Network Connection</string>
     <string name="notif_no_network_text">Internet is unavailable. Check Wi-Fi or mobile data.</string>
     <string name="err_no_network">No internet connection. Please check Wi-Fi or mobile data.</string>
+
+    <string name="err_vpn_permission_denied">VPN connection permission was denied.</string>
+    <string name="err_vpn_bad_config">Invalid WireGuard configuration: check keys, IP:port, and client address.</string>
+    <string name="err_vpn_start_failed">Failed to start VPN tunnel: %1$s</string>
+    <string name="log_vpn_connected">VPN connected: %1$s</string>
+    <string name="log_vpn_disconnected">VPN disconnected</string>
+    <string name="log_vpn_error">VPN error: %1$s</string>
 </resources>

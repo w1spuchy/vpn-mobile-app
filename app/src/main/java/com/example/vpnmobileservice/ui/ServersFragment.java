@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.vpnmobileservice.R;
+import com.example.vpnmobileservice.VpnApp;
 import com.example.vpnmobileservice.auth.AuthManager;
 import com.example.vpnmobileservice.billing.DemoSubscriptionManager;
 import com.example.vpnmobileservice.billing.SubscriptionManager;
@@ -102,7 +103,12 @@ public class ServersFragment extends Fragment implements ServerAdapter.OnServerA
             return;
         }
 
+        String previousId = serverRepository.getSelectedServer().getId();
         serverRepository.setSelectedServerId(server.getId());
+        if (!server.getId().equals(previousId)
+                && VpnApp.getVpnTunnelManager(requireContext()).isTunnelActiveOrConnecting()) {
+            VpnApp.getVpnTunnelManager(requireContext()).disconnect();
+        }
         new ConnectionLogRepository(requireContext())
                 .addLog(getString(R.string.log_server_selected, server.getName()));
         reloadServers();
@@ -113,6 +119,9 @@ public class ServersFragment extends Fragment implements ServerAdapter.OnServerA
 
     @Override
     public void onDeleteCustomServer(VpnServer server) {
+        if (server.getId().equals(VpnApp.getVpnTunnelManager(requireContext()).getActiveServerId())) {
+            VpnApp.getVpnTunnelManager(requireContext()).disconnect();
+        }
         serverRepository.deleteCustomServer(server.getId());
         new ConnectionLogRepository(requireContext())
                 .addLog(getString(R.string.log_custom_server_deleted, server.getName()));

@@ -34,6 +34,7 @@
 
     <string name="status_disconnected">Отключено</string>
     <string name="status_connecting">Подключение…</string>
+    <string name="status_disconnecting">Отключение…</string>
     <string name="status_connected">Защищено</string>
     <string name="status_no_network">Нет сети</string>
     <string name="status_error">Ошибка подключения</string>
@@ -187,4 +188,11 @@
     <string name="notif_no_network_title">Нет подключения к сети</string>
     <string name="notif_no_network_text">Интернет недоступен. Проверьте Wi-Fi или мобильные данные.</string>
     <string name="err_no_network">Нет подключения к интернету. Проверьте Wi-Fi или передачу данных.</string>
+
+    <string name="err_vpn_permission_denied">Разрешение на создание VPN-соединения было отклонено.</string>
+    <string name="err_vpn_bad_config">Некорректная конфигурация WireGuard: проверьте формат ключей, IP:порт и адрес клиента.</string>
+    <string name="err_vpn_start_failed">Не удалось запустить VPN-туннель: %1$s</string>
+    <string name="log_vpn_connected">VPN подключён: %1$s</string>
+    <string name="log_vpn_disconnected">VPN отключён</string>
+    <string name="log_vpn_error">Ошибка VPN: %1$s</string>
 </resources>
